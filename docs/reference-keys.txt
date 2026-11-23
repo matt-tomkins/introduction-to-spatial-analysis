@@ -115,3 +115,16 @@ spatial_model_selection
 regression_summary
 prac_7_extra
 resources-5
+gwr
+introduction-8
+practical-6
+why-geographically-weighted-regression
+pre-processing-4
+gwr_intro
+calibration-fixed-kernel
+calibration-adaptive-kernel
+calibration-local-weighting-scheme
+mgwr_intro
+gwr_selection
+extra-3
+resources-6

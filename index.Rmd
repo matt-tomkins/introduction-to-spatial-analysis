@@ -73,7 +73,7 @@ clean_book(clean = getOption("bookdown.clean_book", TRUE))
 
 # Code to render
 # bookdown::render_book("index.Rmd", "bookdown::gitbook", output_dir = "docs")
-# bookdown::render_book("index.Rmd", "bookdown::bs4_book", output_dir = "docs")
+# bookdown::render_book("index.Rmd", "bookdown::bs4_book", output_dir = "docs") !! Correct approach !! 
 
 # Can use bs4_book() format, but need to remove 'toc_depth' argument, and renamed to {#index .unnumbered}
 
