@@ -128,3 +128,15 @@ mgwr_intro
 gwr_selection
 extra-3
 resources-6
+location_allocation
+introduction-9
+practical-7
+why-location-allocation
+pre-processing-5
+network-building
+optimality_section
+hueristics
+p-median
+maximise-coverage
+extra-4
+resources-7

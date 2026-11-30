@@ -14,7 +14,7 @@ The aims of this practical are to:
 
 ### Application {.unnumbered}
 
-To achieve this, we'll use [MSOA-level](https://www.ons.gov.uk/methodology/geography/ukgeographies/statisticalgeographies) data to investigate **spatially-varying** relationships between life expectancy and key predictors in Greater Manchester, building upon the **global** models introduced in the [previous practical](#spatial_regression).
+To achieve this, we'll use [MSOA-level](https://www.ons.gov.uk/methodology/geography/ukgeographies/statisticalgeographies) data to investigate **spatially-varying** relationships between life expectancy and key predictors in the North West of England, building upon the **global** models introduced in the [previous practical](#spatial_regression).
 
 ### Data {.unnumbered}
 
@@ -74,7 +74,7 @@ By comparison, **local** regression methods produce spatially varying coefficien
 
 Examples of SVCs include geographically weighted regression (GWR), see @brunsdon1996, and multiscale geographically weighted regression (MGWR), see @fotheringham2017, which we will explore today.
 
-### Pre-processing {.hidden-section}
+### Pre-processing {}
 
 To begin:
 
@@ -94,7 +94,7 @@ You will be pleased to learn that no further pre-processing is necessary! We can
 
 A key source for this week is @comber2023, which outlines a route map for successful applications of geographically weighted regression (GWR). While this approach should be considered for future analysis, it is worth noting that that we have deviated from @comber2023 across Practicals 7 and 8, but this is by design, building from **global aspatial** regression ([OLS](#ols)) through to **global spatial** regression ([SEM](#sem), [SLM](#slm)), and in this week on to **local spatial** regression ([GWR](#gwr_intro), [MGWR](#mgwr_intro)).
 
-### Geographically weighted regression {#gwr_intro .hidden-section}
+### Geographically weighted regression {#gwr_intro}
 
 In Practical 7, we demonstrated that there were statistically significant relationships between life expectancy and MSOA-level predictors, as identified by [OLS](#ols). However, model residuals were highly spatially autocorrelated, as identified using Moran's $I$, indicating misspecification of the OLS model, violation of OLS assumptions, and/or that additional important spatial factors were missing from the model.
 
@@ -345,7 +345,7 @@ There is evidence of varying levels of multicollinearity across the study area. 
 
 Before we move on to investigate the calibration of the GWR, including selecting the type and shape of the kernel (e.g., fixed vs. adaptive), it is worth reflecting on the overall model results. Unlike global regressions (e.g., OLS, SEM, SLM), which feature a small set of important model statistics, including a single coefficient for each independent variable, interpretation is much more complex for GWR. For our dataset, which consists of 932 feature, and our model, which features four independent variables, there are 3,728 coefficients, plus corresponding *p*-values and other statistics! While this requires effort to interpret and summarise, this also permits a much deeper understanding of the nature of the spatial phenomenon, including non-stationarity.
 
-### Calibration: Fixed kernel {.hidden-section}
+### Calibration: Fixed kernel {}
 
 In our first model, we used a **fixed** kernel, where the neighbours of each feature were defined based on a fixed distance (or **bandwidth**), as shown below:
 
@@ -419,7 +419,7 @@ Based on this interpretation, we may want to consider an **adaptive kernel**.
 
 <br>
 
-### Calibration: Adaptive kernel {.hidden-section}
+### Calibration: Adaptive kernel {}
 
 Rather than utilising a fixed kernel across the study area (i.e., distance-based), an alternative approach is to use an **adaptive** kernel, where the bandwidth varies to ensure an equal number of neighbours per feature.
 
@@ -520,7 +520,7 @@ As a general rule:
 
 For our data, while MSOAs have similar populations, they represent very different spatial areas (e.g., central Manchester vs. Cumbria). When a fixed kernel is used, this results in vastly different neighbourhood settings ($\text{n} = 30 - 848$). 
 
-### Calibration: Local weighting scheme {.hidden-section}
+### Calibration: Local weighting scheme {}
 
 In addition to selecting the kernel (fixed vs. adaptive), we can also select the **local weighting scheme**, which determines how features and their attributes are weighted in the local regressions. While we could use a *binary* approach i.e., features within the kernel are weighted uniformly, and those outside the kernel are excluded from the local regression, it is more typical to use a weighting scheme, in accordance with Tobler's Law [@tobler1970], where features closer to the focal feature are weighted more heavily than those further away. The local weighting scheme determines how quickly weights decrease as distances increase. There are lots of formulas that could be used here e.g., uniform, exponential, tri-cube, with useful information in @gollini2015. ArcGIS provides two widely used options: **Gaussian** and **Bisquare**.
 
@@ -594,7 +594,7 @@ As distant features make no contribute to the local regression using bisquare we
 
 <br>
 
-### Multiscale geographically weighted regression {#mgwr_intro .hidden-section} 
+### Multiscale geographically weighted regression {#mgwr_intro} 
 
 So far, so good. We've developed geographically weighted regressions, taking into account non-stationarity in the relationships between life expectancy and MSOA-level predictors.
 
@@ -773,7 +773,7 @@ Has model performance changed significantly?
 
 <br>
 
-### Model selection {#gwr_selection .hidden-section}
+### Model selection {#gwr_selection}
 
 Over the past two weeks, we have produced a range of models linking life expectancy to MSOA-level variables i.e., [OLS](#ols), [SEM](#sem), [SLM](#slm), [GWR](#gwr_intro), [MGWR](#mgwr_intro). You may be asking yourself the following question:
 
@@ -795,7 +795,7 @@ Finally, it should be recognised that other GWR variants are available e.g., MX-
 
 [**Finished!**](#index)
 
-## Extra {.hidden-section}
+## Extra {}
 
 While we have developed models to capture the spatially varying relationships between life expectancy and MSOA-level predictors, we should recognise that the model performance and the identified relationships are specific to these data and the study area i.e., the North West of England. 
 
@@ -1005,5 +1005,85 @@ ggsave(
   units = "in",
   dpi = 300
 )
+
+#------------ Code to generate some GWR plots
+
+# Load simple features library
+library(sf)
+library(ggplot2)
+library(patchwork)
+
+# Path to Dutch provinces
+s <- st_read("C:/Users/mzdi2mt2/OneDrive - The University of Manchester/manchester/introduction-to-spatial-analysis/8-gwr/resources/georef-netherlands-provincie-millesime.shp")
+
+# Transform
+s <- st_transform(s, crs = 28992)
+
+# Vote percentage, GDP in thousands
+s$pvv_votes <- s$pvv_votes * 100
+s$GDP <- s$GDP / 1000
+
+# Create centroids
+c <- sf::st_centroid(s)
+
+# Distance matrix: rows = pts_x, columns = pts_y
+dist_mat <- st_distance(c, c)
+
+# Init counter
+count = 1
+
+# Iterate through provinces
+for (p in c){
+  
+  # Indices of six closest provinces
+  i <- order(dist_mat[,count])[1:6]
+  
+  # Subset relevant provinces
+  df <- c[i,]
+  
+  # Make a map
+  m <- ggplot() +
+    geom_sf(data = s, fill = "white", color = "black") +
+    geom_sf(data = c, color = "grey") +
+    geom_sf(data = df, color = "black") +
+    geom_sf(data = c[count,], color = "red")
+    
+  # Remove start and end
+  name <- substring(c[count,]$Provincie_n, 3)
+  name <- substring(name, first = 1, last=nchar(name)-2)
+  
+  # Scatter plot
+  g <- ggplot(df, aes(x = GDP, y = pvv_votes)) +
+    geom_point(
+      fill = "black",
+      color = "black",
+      size = 1,
+      alpha = 0.8, shape = 21
+    ) +
+    labs(
+      x = "GDP (€k)",
+      y = "PVV vote share (%)"
+    ) +
+    geom_smooth(method = "lm", se=F) +
+    scale_x_continuous(limits = c(30,75)) +
+    scale_y_continuous(limits = c(5,30)) + 
+    theme_classic()
+  
+  combined <- m + g
+  
+  # Save
+  ggsave(
+    plot = combined,
+    paste0("./images/practical-8/gwr", name, ".png"),
+    height = 3,
+    width = 5,
+    units = "in",
+    dpi = 300
+  )
+  
+  # Increment counter
+  count <- count + 1
+
+}
 
 ```

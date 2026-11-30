@@ -80,6 +80,8 @@
 <li><a class="" href="interpolation.html"><span class="header-section-number">6</span> Interpolation</a></li>
 <li><a class="" href="spatial_regression.html"><span class="header-section-number">7</span> Spatial Regression</a></li>
 <li><a class="active" href="gwr.html"><span class="header-section-number">8</span> Geographically Weighted Regression</a></li>
+<li class="book-part">Locations and Flows</li>
+<li><a class="" href="location_allocation.html"><span class="header-section-number">9</span> Location Allocation</a></li>
 <li><a class="" href="references.html">References</a></li>
 </ul>
 
@@ -110,7 +112,7 @@
 <div id="application-7" class="section level3 unnumbered">
 <h3>Application<a class="anchor" aria-label="anchor" href="#application-7"><i class="fas fa-link"></i></a>
 </h3>
-<p>To achieve this, we’ll use <a href="https://www.ons.gov.uk/methodology/geography/ukgeographies/statisticalgeographies">MSOA-level</a> data to investigate <strong>spatially-varying</strong> relationships between life expectancy and key predictors in Greater Manchester, building upon the <strong>global</strong> models introduced in the <a href="spatial_regression.html#spatial_regression">previous practical</a>.</p>
+<p>To achieve this, we’ll use <a href="https://www.ons.gov.uk/methodology/geography/ukgeographies/statisticalgeographies">MSOA-level</a> data to investigate <strong>spatially-varying</strong> relationships between life expectancy and key predictors in the North West of England, building upon the <strong>global</strong> models introduced in the <a href="spatial_regression.html#spatial_regression">previous practical</a>.</p>
 </div>
 <div id="data-5" class="section level3 unnumbered">
 <h3>Data<a class="anchor" aria-label="anchor" href="#data-5"><i class="fas fa-link"></i></a>
@@ -160,7 +162,7 @@ Answers
 <p>By comparison, <strong>local</strong> regression methods produce spatially varying coefficients to capture spatial non-stationarity in the relationships between independent and dependent variables. For example, rather a single global coefficient representing the relationship between deprivation and life expectancy for the entire study area i.e., <span class="math inline">\(\beta\approx-0.19\)</span>, local regression methods would produce a local coefficient for each feature in the study area. These models are therefore known as <strong>Spatially Varying Coefficient</strong> (SVC) models.</p>
 <p>Examples of SVCs include geographically weighted regression (GWR), see <span class="citation">Brunsdon <em>et al.</em> (<a href="references.html#ref-brunsdon1996">1996</a>)</span>, and multiscale geographically weighted regression (MGWR), see <span class="citation">Fotheringham <em>et al.</em> (<a href="references.html#ref-fotheringham2017">2017</a>)</span>, which we will explore today.</p>
 </div>
-<div id="pre-processing-4" class="section level3 hidden-section" number="8.2.2">
+<div id="pre-processing-4" class="section level3" number="8.2.2">
 <h3>
 <span class="header-section-number">8.2.2</span> Pre-processing<a class="anchor" aria-label="anchor" href="#pre-processing-4"><i class="fas fa-link"></i></a>
 </h3>
@@ -182,7 +184,7 @@ Answers
 <p>You will be pleased to learn that no further pre-processing is necessary! We can use the same spatial data from Practical 7 to develop <strong>global</strong> regressions (e.g., OLS, SEM, SLM) and <strong>local</strong> regressions (e.g., GWR, MGWR). Both of these approaches can be used to link life expectancy to MSOA-level predictors, but one assumes stationarity, while the other accounts for non-stationarity.</p>
 <p>A key source for this week is <span class="citation">Comber <em>et al.</em> (<a href="references.html#ref-comber2023">2023</a>)</span>, which outlines a route map for successful applications of geographically weighted regression (GWR). While this approach should be considered for future analysis, it is worth noting that that we have deviated from <span class="citation">Comber <em>et al.</em> (<a href="references.html#ref-comber2023">2023</a>)</span> across Practicals 7 and 8, but this is by design, building from <strong>global aspatial</strong> regression (<a href="spatial_regression.html#ols">OLS</a>) through to <strong>global spatial</strong> regression (<a href="spatial_regression.html#sem">SEM</a>, <a href="spatial_regression.html#slm">SLM</a>), and in this week on to <strong>local spatial</strong> regression (<a href="gwr.html#gwr_intro">GWR</a>, <a href="gwr.html#mgwr_intro">MGWR</a>).</p>
 </div>
-<div id="gwr_intro" class="section level3 hidden-section" number="8.2.3">
+<div id="gwr_intro" class="section level3" number="8.2.3">
 <h3>
 <span class="header-section-number">8.2.3</span> Geographically weighted regression<a class="anchor" aria-label="anchor" href="#gwr_intro"><i class="fas fa-link"></i></a>
 </h3>
@@ -355,7 +357,7 @@ Answer
 </details><p><br></p>
 <p>Before we move on to investigate the calibration of the GWR, including selecting the type and shape of the kernel (e.g., fixed vs. adaptive), it is worth reflecting on the overall model results. Unlike global regressions (e.g., OLS, SEM, SLM), which feature a small set of important model statistics, including a single coefficient for each independent variable, interpretation is much more complex for GWR. For our dataset, which consists of 932 feature, and our model, which features four independent variables, there are 3,728 coefficients, plus corresponding <em>p</em>-values and other statistics! While this requires effort to interpret and summarise, this also permits a much deeper understanding of the nature of the spatial phenomenon, including non-stationarity.</p>
 </div>
-<div id="calibration-fixed-kernel" class="section level3 hidden-section" number="8.2.4">
+<div id="calibration-fixed-kernel" class="section level3" number="8.2.4">
 <h3>
 <span class="header-section-number">8.2.4</span> Calibration: Fixed kernel<a class="anchor" aria-label="anchor" href="#calibration-fixed-kernel"><i class="fas fa-link"></i></a>
 </h3>
@@ -410,7 +412,7 @@ Interpretation
 </center>
 </details><p><br></p>
 </div>
-<div id="calibration-adaptive-kernel" class="section level3 hidden-section" number="8.2.5">
+<div id="calibration-adaptive-kernel" class="section level3" number="8.2.5">
 <h3>
 <span class="header-section-number">8.2.5</span> Calibration: Adaptive kernel<a class="anchor" aria-label="anchor" href="#calibration-adaptive-kernel"><i class="fas fa-link"></i></a>
 </h3>
@@ -482,7 +484,7 @@ Interpretation
 </ul>
 <p>For our data, while MSOAs have similar populations, they represent very different spatial areas (e.g., central Manchester vs. Cumbria). When a fixed kernel is used, this results in vastly different neighbourhood settings (<span class="math inline">\(\text{n} = 30 - 848\)</span>).</p>
 </div>
-<div id="calibration-local-weighting-scheme" class="section level3 hidden-section" number="8.2.6">
+<div id="calibration-local-weighting-scheme" class="section level3" number="8.2.6">
 <h3>
 <span class="header-section-number">8.2.6</span> Calibration: Local weighting scheme<a class="anchor" aria-label="anchor" href="#calibration-local-weighting-scheme"><i class="fas fa-link"></i></a>
 </h3>
@@ -531,7 +533,7 @@ Interpretation
 <p>As distant features make no contribute to the local regression using bisquare weighting, a larger number of neighbours may be required to obtain coefficient stability (assessed via AICc). By comparison, for a Gaussian weighting scheme, the bandwidth controls how quickly weights decay, not which observations are included or excluded. For our investigation, where we expect the influence of neighboring features to diminish gradually with distance, a Gaussian approach is preferred, although the difference between the approaches is rather small.</p>
 </details><p><br></p>
 </div>
-<div id="mgwr_intro" class="section level3 hidden-section" number="8.2.7">
+<div id="mgwr_intro" class="section level3" number="8.2.7">
 <h3>
 <span class="header-section-number">8.2.7</span> Multiscale geographically weighted regression<a class="anchor" aria-label="anchor" href="#mgwr_intro"><i class="fas fa-link"></i></a>
 </h3>
@@ -661,7 +663,7 @@ Interpretation
 </summary><p><strong>No!</strong> The parsimonious MGWR <span class="math inline">\(\text{R}^2\approx0.83\)</span>, which is near identical to the model including <code>disabled_perc</code> and <code>fuel_poverty_perc</code>. In general, if you have two (or more) competing models with similar performance, you should select the model with the fewest number of parameters.</p>
 </details><p><br></p>
 </div>
-<div id="gwr_selection" class="section level3 hidden-section" number="8.2.8">
+<div id="gwr_selection" class="section level3" number="8.2.8">
 <h3>
 <span class="header-section-number">8.2.8</span> Model selection<a class="anchor" aria-label="anchor" href="#gwr_selection"><i class="fas fa-link"></i></a>
 </h3>
@@ -684,7 +686,7 @@ Interpretation
 <p><a href="index.html#index"><strong>Finished!</strong></a></p>
 </div>
 </div>
-<div id="extra-3" class="section level2 hidden-section" number="8.3">
+<div id="extra-3" class="section level2" number="8.3">
 <h2>
 <span class="header-section-number">8.3</span> Extra<a class="anchor" aria-label="anchor" href="#extra-3"><i class="fas fa-link"></i></a>
 </h2>
@@ -728,9 +730,12 @@ Interpretation
 </div>
 </div>
 
+
+
+
   <div class="chapter-nav">
 <div class="prev"><a href="spatial_regression.html"><span class="header-section-number">7</span> Spatial Regression</a></div>
-<div class="next"><a href="references.html">References</a></div>
+<div class="next"><a href="location_allocation.html"><span class="header-section-number">9</span> Location Allocation</a></div>
 </div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
     <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
       <ul class="nav navbar-nav">
