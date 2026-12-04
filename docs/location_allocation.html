@@ -144,7 +144,7 @@
 <p>Thus, location allocation is often used alongside a <strong>constraints analysis</strong>, which excludes locations based on a set of user-specified constraints<a class="footnote-ref" tabindex="0" data-toggle="popover" data-content="&lt;p&gt;This should be very familiar to you from &lt;strong&gt;GEOG62411&lt;/strong&gt; &lt;em&gt;Data Acquisition for GI Scientists&lt;/em&gt;, and our evaluation of solar installation suitability at Woodland Valley Farm.&lt;/p&gt;"><sup>125</sup></a>.</p>
 <p>Our analysis is focused on location allocation of defibrillators, using the Western Isles of Scotland as a case study, given links between socioeconomic deprivation, urban-ruralness and defibrillator access <span class="citation">(<a href="references.html#ref-burgoine_automated_2024">Burgoine <em>et al.</em>, 2024</a>)</span>. For every minute that someone’s in cardiac arrest without receiving <a href="https://www.nhs.uk/tests-and-treatments/first-aid/cpr/">CPR</a> and having a defibrillator used on them, their chance of survival <a href="https://www.nwas.nhs.uk/news/were-appealing-to-the-north-west-public-learn-how-to-save-a-life-today/">decreases by 10%</a>. Optimising defibrillator locations to minimise response times or maximise coverage could therefore save lives. A critical decision in location allocation analysis is defining <em>exactly</em> we mean by <strong>“optimal”</strong>, with many different approaches, including those of <span class="citation">Hakimi (<a href="references.html#ref-hakimi1965">1965</a>)</span> and <span class="citation">Church and ReVelle (<a href="references.html#ref-church1974">1974</a>)</span><a class="footnote-ref" tabindex="0" data-toggle="popover" data-content='&lt;p&gt;See the historic but still highly useful review of &lt;span class="citation"&gt;Owen and Daskin (&lt;a href="references.html#ref-owen1998"&gt;1998&lt;/a&gt;)&lt;/span&gt;.&lt;/p&gt;'><sup>126</sup></a>. Changing these criteria can lead to very different location allocations, even with the same input data e.g., <span class="citation">He <em>et al.</em> (<a href="references.html#ref-he2016">2016</a>)</span>.</p>
 </div>
-<div id="pre-processing-5" class="section level3 hidden-section" number="9.2.2">
+<div id="pre-processing-5" class="section level3" number="9.2.2">
 <h3>
 <span class="header-section-number">9.2.2</span> Pre-processing<a class="anchor" aria-label="anchor" href="#pre-processing-5"><i class="fas fa-link"></i></a>
 </h3>
@@ -255,7 +255,7 @@ Answer
 <p>Use <a href="https://doc.esri.com/en/arcgis-pro/latest/tool-reference/data-management/create-feature-dataset.html?tabs=dialog">Create Feature Dataset</a>, setting the “Output Geodatabase” to <code>practical-9.gdb</code>, choosing EPSG: 27700 for the “Coordiante System” and with a suitable name e.g., <code>mull_features</code>. An empty Feature Dataset will be initialised, and data can be imported using <a href="https://doc.esri.com/en/arcgis-pro/latest/tool-reference/conversion/feature-class-to-geodatabase.html?tabs=dialog">Feature Class to Geodatabase</a>, with <code>road_link_mull</code> as the “Input Features”, taking care to the select the Feature Dataset <code>mull_features</code> for the “Output Geodatabase”, rather than the project geodatabase.</p>
 </blockquote>
 </div>
-<div id="network-building" class="section level3 hidden-section" number="9.2.3">
+<div id="network-building" class="section level3" number="9.2.3">
 <h3>
 <span class="header-section-number">9.2.3</span> Network building<a class="anchor" aria-label="anchor" href="#network-building"><i class="fas fa-link"></i></a>
 </h3>
@@ -279,7 +279,7 @@ Answer
 <p><br></p>
 <p>We have now processed our input data to produce a <strong>network dataset</strong> that could be used for routing, calculating the distance or travel time between population demand points and current and candidate defibrillator locations, as well as a whole <a href="https://doc.esri.com/en/arcgis-pro/latest/help/analysis/networks/what-is-network-analyst-.html">range</a> of other tasks.</p>
 </div>
-<div id="optimality_section" class="section level3 hidden-section" number="9.2.4">
+<div id="optimality_section" class="section level3" number="9.2.4">
 <h3>
 <span class="header-section-number">9.2.4</span> Optimality<a class="anchor" aria-label="anchor" href="#optimality_section"><i class="fas fa-link"></i></a>
 </h3>
@@ -306,7 +306,7 @@ Answer
 <p>In the example above, four of the six demand points are covered (i.e., accessible within the threshold distance), giving a coverage of <span class="math inline">\(\approx66\text{%}\)</span> when <span class="math inline">\(p=1\)</span>. Moving the facility might provide coverage for the other demand points, but this would be sub-optimal, as the total coverage would be reduced.</p>
 <p>In summary, <strong>optimality</strong> can be defined and evaluated using many different approaches, including <span class="math inline">\(p\)</span>-median, Maximise Coverage, or <a href="https://doc.esri.com/en/arcgis-pro/latest/help/analysis/networks/location-allocation-analysis-layer.html">other</a> criteria, which you read about more fully in <span class="citation">Laporte <em>et al.</em> (<a href="references.html#ref-location2015">2015</a>)</span>. None of these is “correct”, but your choice will depend on the location allocation problem you are addressing.</p>
 </div>
-<div id="hueristics" class="section level3 hidden-section" number="9.2.5">
+<div id="hueristics" class="section level3" number="9.2.5">
 <h3>
 <span class="header-section-number">9.2.5</span> Hueristics<a class="anchor" aria-label="anchor" href="#hueristics"><i class="fas fa-link"></i></a>
 </h3>
@@ -324,7 +324,7 @@ Answer
 </div>
 <p>It is outside the scope of this unit to delve into these heuristic approaches in detail but if you are interested you may want to explore <span class="citation">Cooper (<a href="references.html#ref-cooper1964">1964</a>)</span>, <span class="citation">Reese (<a href="references.html#ref-reese2006">2006</a>)</span>, <span class="citation">Daskin and Maass (<a href="references.html#ref-daskin2015">2015</a>)</span>, <span class="citation">Mladenović <em>et al.</em> (<a href="references.html#ref-mladenovic2007">2007</a>)</span> and <span class="citation">Gwalani <em>et al.</em> (<a href="references.html#ref-gwalani2021">2021</a>)</span>. The key thing to <strong>remember</strong> is that for higher values of <span class="math inline">\(n\)</span> and <span class="math inline">\(p\)</span>, the modelled solution may not be the <strong>globally optimal solution</strong> but instead is more accurately described as the <strong>heuristic solution</strong>.</p>
 </div>
-<div id="p-median" class="section level3 hidden-section" number="9.2.6">
+<div id="p-median" class="section level3" number="9.2.6">
 <h3>
 <span class="header-section-number">9.2.6</span> P-median<a class="anchor" aria-label="anchor" href="#p-median"><i class="fas fa-link"></i></a>
 </h3>
@@ -450,7 +450,7 @@ Interpretation
 <p>Before we move on, make sure you understand what <span class="math inline">\(p\)</span>-median is evaluating. While we have not investigated the underlying heuristics, you should have an understanding of the criterion, and the key choices involved (e.g., selection of <span class="math inline">\(p\)</span>, weighting).</p>
 </div>
 </div>
-<div id="maximise-coverage" class="section level3 hidden-section" number="9.2.7">
+<div id="maximise-coverage" class="section level3" number="9.2.7">
 <h3>
 <span class="header-section-number">9.2.7</span> Maximise coverage<a class="anchor" aria-label="anchor" href="#maximise-coverage"><i class="fas fa-link"></i></a>
 </h3>
@@ -539,7 +539,7 @@ Interpretation
 <p><a href="index.html#index"><strong>Finished!</strong></a></p>
 </div>
 </div>
-<div id="extra-4" class="section level2 hidden-section" number="9.3">
+<div id="extra-4" class="section level2" number="9.3">
 <h2>
 <span class="header-section-number">9.3</span> Extra<a class="anchor" aria-label="anchor" href="#extra-4"><i class="fas fa-link"></i></a>
 </h2>

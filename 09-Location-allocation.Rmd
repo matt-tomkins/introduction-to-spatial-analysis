@@ -47,7 +47,7 @@ Our analysis is focused on location allocation of defibrillators, using the West
 
 [^09-location-allocation-2]: See the historic but still highly useful review of @owen1998. 
 
-### Pre-processing {.hidden-section}
+### Pre-processing {}
 
 To begin:
 
@@ -183,7 +183,7 @@ Location Allocation methods are often built upon a road or path layer, which is 
 
 > Use [Create Feature Dataset](https://doc.esri.com/en/arcgis-pro/latest/tool-reference/data-management/create-feature-dataset.html?tabs=dialog), setting the "Output Geodatabase" to `practical-9.gdb`, choosing EPSG: 27700 for the "Coordiante System" and with a suitable name e.g., `mull_features`. An empty Feature Dataset will be initialised, and data can be imported using [Feature Class to Geodatabase](https://doc.esri.com/en/arcgis-pro/latest/tool-reference/conversion/feature-class-to-geodatabase.html?tabs=dialog), with `road_link_mull` as the "Input Features", taking care to the select the Feature Dataset `mull_features` for the "Output Geodatabase", rather than the project geodatabase.
 
-### Network building {.hidden-section}
+### Network building {}
 
 To perform location allocation in ArcGIS, we need to create a **network dataset** from our OS Open Roads layer. Unlike `road_link_mull`, which is simply a line vector consisting of edges and vertices, a network dataset can include additional information, for example classified junctions (connections between edges), topological connectivity, and if present, relevant network information, such as speed limits or access restrictions.
 
@@ -209,7 +209,7 @@ When complete, the only difference should be the removal of the ["Dirty Areas"](
 
 We have now processed our input data to produce a **network dataset** that could be used for routing, calculating the distance or travel time between population demand points and current and candidate defibrillator locations, as well as a whole [range](https://doc.esri.com/en/arcgis-pro/latest/help/analysis/networks/what-is-network-analyst-.html) of other tasks.
 
-### Optimality {#optimality_section .hidden-section}
+### Optimality {#optimality_section}
 
 When evaluating a set of candidate locations, the analyst has to make a decision on what criteria are being used to define **optimality**. Changing these criteria can produce different optimum locations, even with the same inputs for supply (e.g., defibrillator locations) and demand (e.g., population). One commonly used criterion is to select the $p$ facilities which minimise the demand-weighted average (or total) distance between demand points and the nearest of the selected facilities. This is known as the $p$-median problem[^09-location-allocation-5] [@hakimi1965; @daskin2015], as illustrated below:
 
@@ -241,7 +241,7 @@ In the example above, four of the six demand points are covered (i.e., accessibl
 
 In summary, **optimality** can be defined and evaluated using many different approaches, including $p$-median, Maximise Coverage, or [other](https://doc.esri.com/en/arcgis-pro/latest/help/analysis/networks/location-allocation-analysis-layer.html) criteria, which you read about more fully in @location2015. None of these is "correct", but your choice will depend on the location allocation problem you are addressing.
 
-### Hueristics {.hidden-section}
+### Hueristics {}
 
 Having selected a criterion (e.g., $p$-median), the next step is to evaluate the candidate locations.
 
@@ -275,7 +275,7 @@ As a result, a deterministic approach to find the optimum solution is often impo
 
 It is outside the scope of this unit to delve into these heuristic approaches in detail but if you are interested you may want to explore @cooper1964, @reese2006, @daskin2015, @mladenovic2007 and @gwalani2021. The key thing to **remember** is that for higher values of $n$ and $p$, the modelled solution may not be the **globally optimal solution** but instead is more accurately described as the **heuristic solution**.
 
-### P-median {.hidden-section}
+### P-median {}
 
 In the remaining sections, we are going to run some allocation location models, using the $p$-median and Maximise Coverage approaches, where the former minimises the demand-weighted average (or total) distance between demand points and the nearest of the selected facilities.
 
@@ -441,7 +441,7 @@ One interpretation of this result is that we can improve access to defibrillator
 Before we move on, make sure you understand what $p$-median is evaluating. While we have not investigated the underlying heuristics, you should have an understanding of the criterion, and the key choices involved (e.g., selection of $p$, weighting).
 :::
 
-### Maximise coverage {.hidden-section}
+### Maximise coverage {}
  
 Next we are going to evaluate the **Maximise Coverage** criterion, which maximises the total amount of demand (e.g., population) covered within a cutoff (e.g., a distance threshold).
 
@@ -569,7 +569,7 @@ If you're happy with your understanding... **congratulations!** You have complet
 
 [**Finished!**](#index)
 
-## Extra {.hidden-section}
+## Extra {}
 
 ::: question
 Using the **Maximum Coverage** approach, how many facilities do we need to ensure 95% of the population are within 1 km of a defibrillator?
@@ -628,3 +628,203 @@ A few suggestions, by no-means exhaustive:
 -   Church, R.L. ([2002](https://doi.org/10.1016/S0305-0548(99)00104-5)). Geographical information systems and location science. Computers & Operations Research, 29(6), 541–562.
 -   Church, R.L., & Murray, A. ([2018](https://doi.org/10.1007/978-3-319-99846-6)). Location covering models: History, applications and advancements (Advances in Spatial Science). Springer.
 -   Church, R.L., & Drezner, Z. ([2022](https://doi.org/10.1016/j.cor.2021.105468)). Review of obnoxious facilities location problems. Computers & Operations Research, 138, 105468.
+
+```{r, eval=FALSE, echo=FALSE}
+
+# Import libraries
+library(ggplot2)
+library(sf)
+library(dplyr)
+library(patchwork)
+library(gifski)
+
+#------------ Code to generate plots of Metrolink tram stop candidates
+
+# Number of random candidate locations to generate
+n <- 100
+
+# Number of optimum candidate locations 
+oc <- 1
+
+# Path to Metrolink network
+lines <- st_read("C:/Users/mzdi2mt2/OneDrive - The University of Manchester/manchester/introduction-to-spatial-analysis/9-location-allocation/resources/SHP-format/Metrolink_Lines_Functional.shp")
+
+# Stops
+stops <- st_read("C:/Users/mzdi2mt2/OneDrive - The University of Manchester/manchester/introduction-to-spatial-analysis/9-location-allocation/resources/SHP-format/Metrolink_Stops_Functional.shp")
+
+# Cast to LineString
+lines <- st_cast(lines, to="LINESTRING")
+
+# Length in m
+lines$length <- st_length(lines)
+
+# Proportion of network lines
+lines$proportion <- as.numeric(lines$length) / as.numeric(sum(lines$length))
+
+# Number of candidate locations
+lines$candidate <- round(lines$proportion * n, 0)
+
+# If the aren't enough candidate locations
+while(sum(lines$candidate) < n){
+  
+  # Find index of the row without the minimum number of candidate locations
+  min_idx <- which.min(lines$candidate)
+  
+  # Add a candidate
+  lines$candidate[min_idx] <- lines$candidate[min_idx] + 1
+}
+
+# Init empty list
+samples <- vector("list", nrow(lines))
+
+# Lazy iteration
+for(i in 1:nrow(lines)){
+  
+    # Extract row
+    row <- lines[i,]
+    
+    # Sample, casting to POINT, and sf object
+    samples[[i]] <- st_as_sf(st_cast(st_sample(row, size = row$candidate, type = "regular"), to="POINT"))
+    
+}
+
+# Combine into one sf object
+random_points <- do.call(rbind, samples)
+
+# Remove empty geometries and add ID
+random_points <- random_points[!st_is_empty(random_points),]
+random_points$id <- seq_len(nrow(random_points))
+
+# Set up grid
+grid <- data.frame(x = seq(1, 10), y = seq(10,1))
+
+# Coordinates and ID
+coords <- expand.grid(grid)
+coords$id <- seq_len(nrow(coords))
+
+# Create all possible permutations (without repetition, unordered)
+permutations <- t(combn(coords$id, m=oc))
+
+# Number of total permutations
+# nrow(permutations)
+
+# Maximum 200 combinations
+if(nrow(permutations)>100){
+  permutations <- head(permutations, 200)
+}
+
+# Iterate through rows
+for(i in 1:nrow(permutations)){
+  
+  # Extract coords
+  p <- permutations[i,]
+  
+  # Extract 
+  current_point <- random_points[random_points$id %in% p,]
+  current_coord <- coords[coords$id %in% p, ]
+  
+  # Points to Lines
+  line_sf <- current_point %>%
+    arrange(current_point$id) %>%
+    summarise(do_union = FALSE) %>% 
+    st_cast("LINESTRING")
+
+  # Make grid
+  g <- ggplot(data = coords, aes(x = x, y = y)) +
+    # Using path to preserve order
+    geom_path(data = current_coord, aes(x = x, y = y), color = "#FF9494") + 
+    geom_point(shape=21, fill = "white", color = "black") +
+    geom_text(aes(label = id), vjust=-1) +
+    theme_void()# +
+    geom_point(data = current_coord, aes(x = x, y = y), shape=21, fill = "red", color = "red", size =2)
+  
+  # Make a map
+  m <- ggplot() +
+    geom_sf(data = lines, color = "#E0E0E0", linewidth = 2) +
+    #geom_sf(data = stops, shape = 21, fill = "#ffda4eff", color = "black") +
+    geom_sf(data = random_points, shape=21, fill = NA, color = "black") +
+    geom_sf(data = line_sf, color = "#FF9494") + 
+    geom_sf(data = current_point, color = "red") +
+    theme_bw() +
+    theme(panel.grid.major = element_blank())
+  
+  # Combine using patchwork
+  c <- m + g
+  
+  # ID with leading zeros
+  formatted_number <- sprintf("%03d", p)
+  
+  # Collapse multiple strings
+  if(length(formatted_number) > 1){
+    formatted_number <- paste(formatted_number, collapse = '')
+  }
+  
+  # Save
+  ggsave(
+    plot = c,
+    #"C:/Users/mzdi2mt2/OneDrive - The University of Manchester/manchester/introduction-to-spatial-analysis/9-location-allocation/images/mmetrolink_basic.png", 
+    paste0("C:/Users/mzdi2mt2/OneDrive - The University of Manchester/manchester/introduction-to-spatial-analysis/9-location-allocation/images/",oc,"_candidate/candidate_", formatted_number,".png"),
+    height = 6,
+    width = 12,
+    units = "in",
+    dpi = 300
+  )
+}
+
+# Path to png files
+png_files <- list.files(paste0("C:/Users/mzdi2mt2/OneDrive - The University of Manchester/manchester/introduction-to-spatial-analysis/9-location-allocation/images/",oc, "_candidate/"), pattern = ".*png$", full.names = TRUE)
+
+# Create gif
+gifski(png_files, gif_file = paste0("C:/Users/mzdi2mt2/OneDrive - The University of Manchester/manchester/introduction-to-spatial-analysis/9-location-allocation/images/",oc,"_candidate.gif"), width = 1200, height = 600, delay = 0.25)
+
+
+#------------ Code to generate gif of EV charging network
+
+# EV locations
+ev <- st_read("C:/Users/mzdi2mt2/OneDrive - The University of Manchester/manchester/introduction-to-spatial-analysis/9-location-allocation/resources/ev_27700.shp")
+
+# Natural Earth
+ne <- st_read("C:/Users/mzdi2mt2/OneDrive - The University of Manchester/manchester/introduction-to-spatial-analysis/9-location-allocation/resources/natural-earth/ne_10m_admin_0_countries.shp") |> st_transform(crs= 27700)
+
+# Bounds
+bounds = st_bbox(ev)
+
+# Iterate through rows
+for(y in seq(min(ev$year_creat), max(ev$year_creat))){
+  
+  # Subset years (including previous)
+  installed <- ev[ev$year_creat <= y, ]
+
+  ## to do, including months at some point for smoother output
+
+  # Plot
+  g <- ggplot() +
+    geom_sf(data = ne, color = "#E0E0E0") +
+    geom_sf(data = installed, shape = 20, colour = "#FF8585", alpha = 0.1) + 
+    theme_bw() +
+    theme(panel.grid.major = element_blank()) +
+    coord_sf(
+    xlim = c(bounds["xmin"], bounds["xmax"]),
+    ylim = c(bounds["ymin"], bounds["ymax"]),
+    expand = FALSE) + 
+    labs(title = paste0(y))
+  
+  # Save
+  ggsave(
+    plot = g,
+    paste0("C:/Users/mzdi2mt2/OneDrive - The University of Manchester/manchester/introduction-to-spatial-analysis/9-location-allocation/images/ev/",y,"_ev.png"),
+    height = 6,
+    width = 12,
+    units = "in",
+    dpi = 300
+  )
+}
+
+
+# Path to png files
+png_files <- list.files(paste0("C:/Users/mzdi2mt2/OneDrive - The University of Manchester/manchester/introduction-to-spatial-analysis/9-location-allocation/images/ev/"), pattern = ".*png$", full.names = TRUE)
+
+# Create gif
+gifski(png_files, gif_file = paste0("C:/Users/mzdi2mt2/OneDrive - The University of Manchester/manchester/introduction-to-spatial-analysis/9-location-allocation/images/ev.gif"), width = 1200, height = 600, delay = 0.5)  
+
+```
