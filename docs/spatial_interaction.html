@@ -83,6 +83,8 @@
 <li class="book-part">Locations and Flows</li>
 <li><a class="" href="location_allocation.html"><span class="header-section-number">9</span> Location Allocation</a></li>
 <li><a class="active" href="spatial_interaction.html"><span class="header-section-number">10</span> Spatial Interaction Modelling</a></li>
+<li class="book-part">Endmatter</li>
+<li><a class="" href="unit_summary.html">Summary</a></li>
 <li><a class="" href="references.html">References</a></li>
 </ul>
 
@@ -272,7 +274,7 @@ provided by Adam Dennett and the functionality available in the <code>R</code>
 package <code>simodels</code> <span class="citation">(<a href="references.html#ref-lovelace2025">Lovelace and Nowosad, 2025</a>)</span> were used to guide development of
 this practical.</p>
 </div>
-<div id="pre-processing-6" class="section level3 hidden-section" number="10.2.2">
+<div id="pre-processing-6" class="section level3" number="10.2.2">
 <h3>
 <span class="header-section-number">10.2.2</span> Pre-processing<a class="anchor" aria-label="anchor" href="#pre-processing-6"><i class="fas fa-link"></i></a>
 </h3>
@@ -469,7 +471,7 @@ authorities whether is no empirical flow data for calibration (i.e.,
 Scotland), and should result in ~87,000 rows.</p>
 </blockquote>
 </div>
-<div id="data-exploration-1" class="section level3 hidden-section" number="10.2.3">
+<div id="data-exploration-1" class="section level3" number="10.2.3">
 <h3>
 <span class="header-section-number">10.2.3</span> Data exploration<a class="anchor" aria-label="anchor" href="#data-exploration-1"><i class="fas fa-link"></i></a>
 </h3>
@@ -520,7 +522,7 @@ authority attributes.</p>
 confusion.</p>
 </blockquote>
 </div>
-<div id="model-description" class="section level3 hidden-section" number="10.2.4">
+<div id="model-description" class="section level3" number="10.2.4">
 <h3>
 <span class="header-section-number">10.2.4</span> Model description<a class="anchor" aria-label="anchor" href="#model-description"><i class="fas fa-link"></i></a>
 </h3>
@@ -556,7 +558,7 @@ of the destination increases, we would expect a greater flow of people.</p>
 where the reverse effect is expected i.e., as distance between local
 authorities increases, we would expect a smaller flow of people.</p>
 </div>
-<div id="unconstrained_total" class="section level3 hidden-section" number="10.2.5">
+<div id="unconstrained_total" class="section level3" number="10.2.5">
 <h3>
 <span class="header-section-number">10.2.5</span> Unconstrained and Total-constrained models<a class="anchor" aria-label="anchor" href="#unconstrained_total"><i class="fas fa-link"></i></a>
 </h3>
@@ -625,7 +627,7 @@ empirical flows. One reason for this is we haven’t tuned our parameters
 <span class="math inline">\(k, μ, α\)</span> or <span class="math inline">\(\beta\)</span>.</p>
 </details>
 </div>
-<div id="tuning-parameters" class="section level3 hidden-section" number="10.2.6">
+<div id="tuning-parameters" class="section level3" number="10.2.6">
 <h3>
 <span class="header-section-number">10.2.6</span> Tuning parameters<a class="anchor" aria-label="anchor" href="#tuning-parameters"><i class="fas fa-link"></i></a>
 </h3>
@@ -948,7 +950,7 @@ origins and destinations, and their corresponding emissiveness
 </details><p><br></p>
 </div>
 </div>
-<div id="gravity-model-variants" class="section level3 hidden-section" number="10.2.7">
+<div id="gravity-model-variants" class="section level3" number="10.2.7">
 <h3>
 <span class="header-section-number">10.2.7</span> Gravity model variants<a class="anchor" aria-label="anchor" href="#gravity-model-variants"><i class="fas fa-link"></i></a>
 </h3>
@@ -1045,7 +1047,7 @@ in turn, develop better prediction models.</p>
 <p>To finish the practical, we’ll show how these gravity model variants can
 be produced in ArcGIS.</p>
 </div>
-<div id="origin-constrained-models" class="section level3 hidden-section" number="10.2.8">
+<div id="origin-constrained-models" class="section level3" number="10.2.8">
 <h3>
 <span class="header-section-number">10.2.8</span> Origin-constrained models<a class="anchor" aria-label="anchor" href="#origin-constrained-models"><i class="fas fa-link"></i></a>
 </h3>
@@ -1090,7 +1092,7 @@ is described by the following model equation:</p>
 <p><span class="math display">\[λ_{ij} = \exp(μ_{i}+ α\log(W_j) - \beta\log(d_{ij}))\]</span></p>
 <p>We do not include a separate origin-emissiveness term <span class="math inline">\(μ\log(V_i)\)</span> in
 the model, because in an origin-constrained model, the origin
-total<span class="math inline">\(O_{i}\)</span> are fixed in advance.</p>
+total <span class="math inline">\(O_{i}\)</span> are fixed in advance.</p>
 <p>The variable <span class="math inline">\(μ_{i}\)</span> is a vector of origin-specific intercepts, which
 are represented in our model using <strong>categorical</strong> or <a href="https://en.wikipedia.org/wiki/Dummy_variable_(statistics)"><strong>dummy
 variables</strong></a>,
@@ -1343,7 +1345,7 @@ Answer
 estimates to fit the <em>known</em> origin totals (<span class="math inline">\(R^2=0.58\)</span>).</p>
 </details><p><br></p>
 </div>
-<div id="destination-contrained-models" class="section level3 hidden-section" number="10.2.9">
+<div id="destination-contrained-models" class="section level3" number="10.2.9">
 <h3>
 <span class="header-section-number">10.2.9</span> Destination-contrained models<a class="anchor" aria-label="anchor" href="#destination-contrained-models"><i class="fas fa-link"></i></a>
 </h3>
@@ -1388,7 +1390,7 @@ plot.</p>
 <p>How has model performance changed?</p>
 </div>
 </div>
-<div id="doubly-constrained-models" class="section level3 hidden-section" number="10.2.10">
+<div id="doubly-constrained-models" class="section level3" number="10.2.10">
 <h3>
 <span class="header-section-number">10.2.10</span> Doubly-constrained models<a class="anchor" aria-label="anchor" href="#doubly-constrained-models"><i class="fas fa-link"></i></a>
 </h3>
@@ -1485,10 +1487,10 @@ If you’re interested in the topic, I would recommend reading
 <p><strong>Congratulations!</strong> You have completed the practical and should now be
 familiar with the conceptual and mathematical background to spatial
 interaction modelling, and be able to implement them in ArcGIS.</p>
-<p><a href="point_patterns.html#summary"><strong>Finished!</strong></a></p>
+<p><a href="unit_summary.html#unit_summary"><strong>Finished!</strong></a></p>
 </div>
 </div>
-<div id="extra-5" class="section level2 hidden-section" number="10.3">
+<div id="extra-5" class="section level2" number="10.3">
 <h2>
 <span class="header-section-number">10.3</span> Extra<a class="anchor" aria-label="anchor" href="#extra-5"><i class="fas fa-link"></i></a>
 </h2>
@@ -1529,9 +1531,12 @@ Opportunities. Geographical Analysis, 57(3), pp.540-554.</li>
 </div>
 </div>
 
+
+
+
   <div class="chapter-nav">
 <div class="prev"><a href="location_allocation.html"><span class="header-section-number">9</span> Location Allocation</a></div>
-<div class="next"><a href="references.html">References</a></div>
+<div class="next"><a href="unit_summary.html">Summary</a></div>
 </div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
     <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
       <ul class="nav navbar-nav">

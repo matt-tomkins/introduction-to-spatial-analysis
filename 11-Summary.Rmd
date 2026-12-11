@@ -1,0 +1,21 @@
+# (PART\*) Endmatter {-}
+
+# Summary {#unit_summary .unnumbered}
+
+## Closing remarks {#closing .unnumbered}
+
+![*John Snow's cholera map of Soho, London*](images/banners/banner-introduction.png)
+
+<br>
+
+In *Introduction to Spatial Analysis* we have worked with a range of spatial data types ([Working with Geographic Data](#geo_data)), investigated  spatial patterns ([Spatial Weights](#spatial_weights), [Spatial Autocorrelation](#spatial_autocorrelation), [Spatial Correlation](#spatial_correlation), [Point Patterns and Processes](#point_patterns)), modelled spatial relationships ([Spatial Interpolation](#interpolation), [Spatial Regression](#spatial_regression), [Geographically Weighted Regression](#gwr)), optimised locations ([Location Allocation](#location_allocation)) and predicted flows ([Spatial Interaction Modelling](#spatial_interaction)). 
+
+By completing this unit, you should have a strong understanding of what makes spatial data both special and challenging to work with e.g., [spatial **dependence**](#link_dependence) and [spatial **heterogeneity**](#gwr_intro). You should also be equipped to use methods which both *account* for the key characteristics of spatial data and which *leverage* those characteristics to help us gain a better understanding of spatial patterns, processes and relationships. You will have also gained strong technical skills in spatial analysis in ArcGIS Pro, but equally as important, will have developed conceptual and mathematical understanding of **how** the methods work, which will enable you to critically appraise your results and those of others. 
+
+I hope that *Introduction to Spatial Analysis* has inspired you to explore the topic further, and if so, I'd recommend delving into the resources listed [here](#intro-acknowledgements), alongside the wider literature included in the [reference list](#references).
+
+*Matt*
+
+## Acknowledgements {.unnumbered}
+
+The development of *Introduction to Spatial Analysis* has benefited from fruitful discussions with [Jonny Huck](https://research.manchester.ac.uk/en/persons/jonathan.huck/), [Matt Dennis](https://research.manchester.ac.uk/en/persons/matthew.dennis/) and [Adam Dennett](https://profiles.ucl.ac.uk/28795-adam-dennett), testing by [James Tomlinson](https://research.manchester.ac.uk/en/persons/james-tomlinson-2/), and wider support from the [Mapping, Computing and Geographical Information Science](https://www.humanities.manchester.ac.uk/geography/research/groups/mapping-computing-geographical-information-science/) research group. 

@@ -35,7 +35,7 @@ sw_resources
 spatial_autocorrelation
 introduction-2
 autocorrelation_prac
-understanding-spatial-autocorrelation
+link_dependence
 randomness-and-clustering
 global-vs.-local
 importance

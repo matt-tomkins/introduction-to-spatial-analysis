@@ -187,7 +187,7 @@ provided by Adam Dennett and the functionality available in the `R`
 package `simodels` [@lovelace2025] were used to guide development of
 this practical.
 
-### Pre-processing {.hidden-section}
+### Pre-processing {}
 
 To begin:
 
@@ -384,7 +384,7 @@ it is worth doing some data cleaning:
 > authorities whether is no empirical flow data for calibration (i.e.,
 > Scotland), and should result in \~87,000 rows.
 
-### Data exploration {.hidden-section}
+### Data exploration {}
 
 Before we begin modelling, it is always worth performing some
 exploratory data analysis.
@@ -437,7 +437,7 @@ To finish:
 > `ons-authority-population.csv`, `ons-internal-migration` to avoid
 > confusion.
 
-### Model description {.hidden-section}
+### Model description {}
 
 As a reminder, we'll be using a classic gravity model:
 
@@ -478,7 +478,7 @@ For $d_{ij}$, we'll use distance in kilometers (`NEAR_DIST` / 1000)
 where the reverse effect is expected i.e., as distance between local
 authorities increases, we would expect a smaller flow of people.
 
-### Unconstrained and Total-constrained models {#unconstrained_total .hidden-section}
+### Unconstrained and Total-constrained models {#unconstrained_total}
 
 ArcGIS does not provide dedicated tools for spatial interaction models,
 so we'll be conducting most of our modelling using "Calculate Field".
@@ -562,7 +562,7 @@ $k, μ, α$ or $\beta$.
 
 </details>
 
-### Tuning parameters {.hidden-section}
+### Tuning parameters {}
 
 To tune our parameters $k, μ, α$ and $\beta$, a common approach is to
 develop separate models to explain the observed (empirical) migration
@@ -961,7 +961,7 @@ origins and destinations, and their corresponding emissiveness
 
 <br>
 
-### Gravity model variants {.hidden-section}
+### Gravity model variants {}
 
 To finish the practical, we are going to introduce some additional
 variants of the gravity model, including *origin-constrained*,
@@ -1076,7 +1076,7 @@ in turn, develop better prediction models.
 To finish the practical, we'll show how these gravity model variants can
 be produced in ArcGIS.
 
-### Origin-constrained models {.hidden-section}
+### Origin-constrained models {}
 
 An origin-constrained model is defined as follows:
 
@@ -1137,7 +1137,7 @@ $$λ_{ij} = \exp(μ_{i}+ α\log(W_j) - \beta\log(d_{ij}))$$
 
 We do not include a separate origin-emissiveness term $μ\log(V_i)$ in
 the model, because in an origin-constrained model, the origin
-total$O_{i}$ are fixed in advance.
+total $O_{i}$ are fixed in advance.
 
 The variable $μ_{i}$ is a vector of origin-specific intercepts, which
 are represented in our model using **categorical** or [**dummy
@@ -1441,7 +1441,7 @@ estimates to fit the *known* origin totals ($R^2=0.58$).
 
 <br>
 
-### Destination-contrained models {.hidden-section}
+### Destination-contrained models {}
 
 The destination-constrained model is conceptually very similar to the
 origin-constrained model, except this time we are constraining to match
@@ -1485,7 +1485,7 @@ this time encoded based on the destination local authority names.
 How has model performance changed?
 :::
 
-### Doubly-constrained models {.hidden-section}
+### Doubly-constrained models {}
 
 Our final model variant is the **doubly-constrained** model which is
 designed to constrain the total modelled flows *from each origin* AND
@@ -1599,9 +1599,9 @@ If you're interested in the topic, I would recommend reading
 familiar with the conceptual and mathematical background to spatial
 interaction modelling, and be able to implement them in ArcGIS.
 
-[**Finished!**](#summary)
+[**Finished!**](#unit_summary)
 
-## Extra {.hidden-section}
+## Extra {}
 
 There is no **extra** content this week. This is the end of challenging
 but hopefully rewarding semester, so use your time to focus on the
@@ -1801,6 +1801,44 @@ ggsave(
   "./images/practical-10/poisson_likelihood.png",
   height = 2,
   width = 6,
+  units = "in",
+  dpi = 300
+)
+
+#------------ Code to generate plot of inverse square law
+
+library(dplyr)
+
+# Distance
+distance <- seq(1,10,0.01)
+
+# Inverse square
+inv_square <- 1 / (distance^2)
+
+# Linear
+linear <- 1 / distance
+
+# Summary
+df <- data.frame(distance, inv_square, linear)
+
+# Integers only
+int_df <- subset(df, distance == as.integer(distance))
+
+# Simple plot
+g <- ggplot() +
+  geom_line(data = df, mapping = aes(x = distance, y = linear), colour = "grey") +
+  geom_line(data = df, mapping = aes(x = distance, y = inv_square), colour = "black") +
+  geom_point(data = int_df, mapping = aes(x = distance, y = linear), colour = "grey") +
+  geom_point(data = int_df, mapping = aes(x = distance, y = inv_square)) +
+  labs(x = "Distance", y = "Relative intensity") +
+  theme_classic()
+
+# Save
+ggsave(
+  plot = g,
+  "./images/practical-10/inverse_distance.png",
+  height = 3,
+  width = 3,
   units = "in",
   dpi = 300
 )
